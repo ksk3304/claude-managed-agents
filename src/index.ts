@@ -52,6 +52,7 @@ import {
   pruneObservability,
 } from "./lib/observability";
 import { isChatQueueName } from "./lib/staging-safety";
+import { handleWorkspaceOAuthOnboarding } from "./lib/workspace-oauth-onboarding";
 
 // `ThreadLock` is the per-RFC-822-message exclusion DO that the
 // AgentMail Queue consumer takes before any `sessions.create` /
@@ -110,6 +111,13 @@ export default {
       request.method === "POST"
     ) {
       return handleIssue206ChatObserve(request, env);
+    }
+
+    if (
+      url.pathname === "/oauth/workspace/start" ||
+      url.pathname === "/oauth/workspace/callback"
+    ) {
+      return handleWorkspaceOAuthOnboarding(request, env);
     }
 
     return new Response("not found", { status: 404 });

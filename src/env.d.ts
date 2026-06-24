@@ -77,6 +77,12 @@ declare namespace Cloudflare {
     OAUTH_CLIENT_ID?: string;
     /** Google OAuth client secret. */
     OAUTH_CLIENT_SECRET?: string;
+    /** Secret gate for `/oauth/workspace/start`; unset keeps the route hidden. */
+    WORKSPACE_OAUTH_ONBOARDING_TOKEN?: string;
+    /** Exact Google OAuth redirect URI registered in Google Cloud Console. */
+    WORKSPACE_OAUTH_REDIRECT_URI?: string;
+    /** Optional comma/space-separated Workspace OAuth scopes. */
+    WORKSPACE_OAUTH_SCOPES?: string;
     /**
      * Stable identifier for this Worker instance, used to disambiguate
      * `claim_owner` values across deployments / regions. Optional —

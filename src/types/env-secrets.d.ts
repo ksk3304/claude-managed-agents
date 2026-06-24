@@ -60,6 +60,12 @@ declare namespace Cloudflare {
     GCHAT_OAUTH_CLIENT_ID?: string;
     /** Chat User OAuth client_secret. */
     GCHAT_OAUTH_CLIENT_SECRET?: string;
+    /** Secret gate for Workspace OAuth onboarding start URLs. */
+    WORKSPACE_OAUTH_ONBOARDING_TOKEN?: string;
+    /** Exact Workspace OAuth callback URL registered in Google Cloud Console. */
+    WORKSPACE_OAUTH_REDIRECT_URI?: string;
+    /** Optional comma/space-separated Workspace OAuth scopes. */
+    WORKSPACE_OAUTH_SCOPES?: string;
     /**
      * Google Cloud bot project number (numeric ID as string, e.g.
      * `'192588613210'`). Audience claim that Google Chat embeds in the
